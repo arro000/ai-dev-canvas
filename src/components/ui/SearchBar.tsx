@@ -1,39 +1,62 @@
 "use client";
 
+import { memo, useRef, useEffect } from "react";
+
 interface SearchBarProps {
   value: string;
   onChange: (v: string) => void;
   matchCount: number;
+  totalCount: number;
 }
 
-export function SearchBar({ value, onChange, matchCount }: SearchBarProps) {
+function SearchBarInner({ value, onChange, matchCount, totalCount }: SearchBarProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "/" && document.activeElement !== inputRef.current) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+      if (e.key === "Escape" && document.activeElement === inputRef.current) {
+        onChange("");
+        inputRef.current?.blur();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onChange]);
+
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-40">
-      <div className="flex items-center bg-slate-800/90 backdrop-blur rounded-full border border-slate-700">
-        <svg
-          className="ml-4 h-4 w-4 text-slate-400 shrink-0"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50">
+      <div className="relative">
+        <div className="flex items-center bg-black/40 backdrop-blur-xl rounded-xl border border-white/10 px-4 py-2 gap-3 min-w-[320px]">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/40 shrink-0">
+            <circle cx="7" cy="7" r="4.5" />
+            <line x1="10.5" y1="10.5" x2="14" y2="14" />
+          </svg>
+          <input
+            ref={inputRef}
+            type="text"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="Search nodes..."
+            className="bg-transparent border-none outline-none text-sm text-white/90 placeholder-white/30 w-full"
           />
-        </svg>
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="Search nodes..."
-          className="bg-transparent text-white placeholder-slate-500 outline-none px-4 py-2 w-80"
-        />
-        <span className="text-xs text-slate-400 mr-4 shrink-0">
-          {matchCount} match{matchCount !== 1 ? "es" : ""}
-        </span>
+          {value && (
+            <span className="text-xs text-white/40 shrink-0">
+              {matchCount}/{totalCount}
+            </span>
+          )}
+        </div>
+        {!value && (
+          <div className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/20 border border-white/10 rounded px-1.5 py-0.5 pointer-events-none">
+            /
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
+export const SearchBar = memo(SearchBarInner);

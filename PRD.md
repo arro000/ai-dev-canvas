@@ -1,79 +1,58 @@
-# Product Requirements Document (PRD)
+# Product Requirements Document — AI Dev Canvas
 
 ## 1. Product Overview
 
-The product is an interactive infinite canvas (mega whiteboard) designed to help senior developers understand, navigate, and operationalize the ecosystem of AI-assisted software development.
+AI Dev Canvas is an interactive infinite canvas (mega whiteboard) that helps senior developers understand, navigate, and operationalize the ecosystem of AI-assisted software development.
 
 It combines:
+- Structured knowledge (frameworks, tools, methodologies)
+- Visual mapping (nodes, connections, flows)
+- Interactive exploration (zoom, pan, expand, drag)
+- Decision support (what to use, when, and why)
 
-* Structured knowledge (frameworks, tools, methodologies)
-* Visual mapping (nodes, connections, flows)
-* Interactive exploration (zoom, pan, expand)
-* Decision support (what to use, when, and why)
-
-The core idea is to transform fragmented knowledge into a visual, navigable, and actionable system.
+The core idea: transform fragmented knowledge into a visual, navigable, and actionable system — rendered at 60fps via PixiJS WebGL.
 
 ---
 
 ## 2. Problem Statement
 
-Senior developers today face a rapidly evolving and fragmented landscape in AI-driven development:
-
-* Knowledge is scattered across blogs, docs, Twitter, GitHub, and tools
-* Difficult to determine *which tool or approach fits which problem*
-* Lack of standardized methodologies
-* High risk of:
-
-  * under-engineering (too simple, not scalable)
-  * over-engineering (too complex, wasted effort)
-* No unified mental model of the ecosystem
-* Poor onboarding into new tools (Cursor, Claude Code, etc.)
-
-This results in inefficiency, confusion, and inconsistent quality.
+Senior developers face a fragmented AI development landscape:
+- Knowledge scattered across blogs, docs, Twitter, GitHub
+- Difficult to determine which tool/approach fits which problem
+- No unified mental model of the ecosystem
+- Poor onboarding into new tools (Cursor, Claude Code, etc.)
+- Risk of under-engineering or over-engineering
 
 ---
 
 ## 3. Vision
 
-Create the default mental map for AI-powered software development, where developers can:
-
-* Explore the ecosystem visually
-* Understand relationships between concepts
-* Make fast, informed decisions
-* Learn by navigating instead of reading long documents
+The default mental map for AI-powered software development — explore visually, decide fast, learn by navigating.
 
 ---
 
 ## 4. Goals
 
-### Primary Goals
+### Primary
+- Centralize knowledge into a single navigable interface
+- Enable fast decision-making ("what should I use?")
+- Reduce cognitive overload with progressive disclosure
 
-* Centralize knowledge into a single navigable interface
-* Enable fast decision-making ("what should I use?")
-* Provide a structured and opinionated framework
-* Reduce cognitive overload
-
-### Secondary Goals
-
-* Accelerate onboarding to AI tools
-* Encourage best practices
-* Enable continuous learning
+### Secondary
+- Accelerate onboarding to AI tools
+- Encourage best practices
+- Enable continuous learning
 
 ---
 
 ## 5. Target Users
 
 ### Primary
-
-* Senior developers
-* Staff engineers
-* Tech leads
-* AI-native developers
+- Senior developers, Staff engineers, Tech leads, AI-native developers
 
 ### Secondary
-
-* Mid-level developers transitioning to AI workflows
-* Indie hackers building fast with AI
+- Mid-level developers transitioning to AI workflows
+- Indie hackers building fast with AI
 
 ---
 
@@ -87,237 +66,216 @@ Create the default mental map for AI-powered software development, where develop
 
 The canvas is structured as a "tasting menu" metaphor:
 
-### Starters – Foundations
+### Starters — Foundations
+- Models (ChatGPT, Claude, Gemini, etc.)
+- Dev agents (Copilot, Cursor, Aider, etc.)
+- Prompt engineering
+- Tools & skills
+- MCP (Model Context Protocol)
+- Environments (sandbox vs production)
 
-* Models (ChatGPT, Claude, Gemini, etc.)
-* Dev agents (Copilot, Cursor, Aider, etc.)
-* Prompt engineering
-* Tools & skills
-* MCP (Model Context Protocol)
-* Environments (sandbox vs production)
+### First Course — Development
+- Greenfield development
+- Working with existing codebases
+- Spec-driven development
+- Dev loops (plan → generate → test → fix)
+- Project memory systems
 
-### First Course – Development
+### Main Course — Orchestration
+- Context management
+- Multi-agent systems
+- Sub-agents (planner, coder, reviewer, tester)
+- Git worktrees
+- Parallel workflows
 
-* Greenfield development
-* Working with existing codebases
-* Spec-driven development
-* Dev loops (plan → generate → test → fix)
-* Project memory systems
-
-### Main Course – Orchestration
-
-* Context management
-* Multi-agent systems
-* Sub-agents (planner, coder, reviewer, tester)
-* Git worktrees
-* Parallel workflows
-
-### Dessert – Optimization
-
-* Trajectory engineering
-* Prompt optimization
-* Workflow reuse
-* Resource management
+### Dessert — Optimization
+- Trajectory engineering
+- Prompt optimization
+- Workflow reuse
+- Resource management
 
 ---
 
-## 8. Key Features
+## 8. Key Features (MVP + Enhanced)
 
-### 8.1 Infinite Canvas Engine
+### 8.1 Infinite Canvas Engine (PixiJS v8)
+- WebGL-accelerated rendering via PixiJS
+- Smooth 60fps zoom and pan with momentum
+- Spatial navigation with eased transitions
+- Cluster-based organization with ambient backgrounds
+- Mini-map navigation with viewport indicator
+- Keyboard navigation (arrows, +/-, /, Tab, Escape)
 
-* Smooth zoom and pan
-* Spatial navigation
-* Cluster-based organization
-* Mini-map navigation
-
-### 8.2 Interactive Nodes (Post-its)
-
-Each concept is a node with:
-
-* Title
-* Short explanation
-* Expandable deep dive
-* Links to related nodes
-* Tags (e.g., "tool", "pattern", "concept")
+### 8.2 Interactive Nodes (Post-it Style)
+Each concept rendered as a textured sticky note:
+- Title with category-colored header
+- Short explanation body
+- Expandable deep dive (detail panel)
+- Links to related nodes (clickable)
+- Tags (tool, pattern, concept, workflow)
+- Difficulty badge (beginner/intermediate/advanced/expert)
+- Hover: glow effect + tooltip preview
+- Selected: highlight ring + detail panel
+- Draggable repositioning
 
 ### 8.3 Visual Relationships
+- Animated bezier connections between nodes
+- Flow direction via animated dashes
+- Connection color by relationship type
+- Opacity varies by distance (fade far connections)
 
-* Directed connections (flows)
-* Dependency graphs
-* Layered abstraction levels
+### 8.4 Search & Filter
+- Real-time text search across titles, summaries, tags
+- Canvas dims non-matching nodes
+- Match count indicator
+- Category filter toggles
+- Difficulty layer toggle
 
-### 8.4 Decision Engine (Critical Feature)
+### 8.5 Minimap
+- Bottom-right corner overview
+- All nodes as colored dots
+- Viewport rectangle indicator
+- Click-to-navigate
 
-Users can input a problem:
-
-Examples:
-
-* "I need to build a new app"
-* "I need to refactor a legacy system"
-* "I want to orchestrate agents"
-
-System outputs:
-
-* Recommended tools
-* Suggested workflow
-* Trade-offs
-* Visual path on the canvas
-
-### 8.5 Use-Case Mode
-
-Predefined scenarios:
-
-* Start a new project
-* Debug production issues
-* Build AI agents
-* Migrate architecture
-
-Each generates a guided path.
-
-### 8.6 Guided Paths (Learning by Doing)
-
-Step-by-step flows:
-
-* Interactive
-* Highlight relevant nodes
-* Expand progressively
-
-### 8.7 Intelligent Search
-
-* Natural language queries
-* Semantic search
-* Dynamic highlighting
-### 8.8 Knowledge Layers
-
-Users can toggle layers:
-
-* Beginner
-* Advanced
-* Expert
+### 8.6 Decision Engine (Phase 2)
+- Predefined scenarios with guided paths
+- Node highlighting along workflow
 
 ---
 
 ## 9. UX / UI Design
 
 ### Design Principles
-
-* Playful but structured
-* Dense but navigable
-* Visual-first, text-second
+- Dark theme, vibrant accents
+- Playful but structured
+- Dense but navigable
+- Visual-first, text-second
 
 ### Visual Elements
-
-* Sticky notes (post-its) style nodes
-* Animated connectors
-* Micro-diagrams
-* Icons and color coding
+- Sticky notes with subtle paper texture (generated via PixiJS Graphics)
+- Animated bezier connectors with flow particles
+- Ambient glow around clusters
+- Smooth camera transitions
+- Category color coding throughout
 
 ### Interactions
-
-* Drag & move
-* Click to expand
-* Hover preview
-* Zoom-based detail (progressive disclosure)
+- Mouse wheel zoom (centered on cursor)
+- Click-drag pan
+- Click node to select → detail panel
+- Drag node to reposition
+- Hover node → glow + tooltip
+- Keyboard shortcuts throughout
 
 ---
 
 ## 10. Technical Architecture
 
-### Frontend
+### Frontend Stack
+- **Next.js 15** (App Router, TypeScript)
+- **PixiJS v8** — WebGL rendering engine
+- **@pixi/react** — React bindings for PixiJS (React 19 compatible)
+- **Tailwind CSS v4** — UI elements outside canvas (toolbar, panels)
 
-* React / Next.js (App Router)
-* Canvas rendering via react-konva / Konva.js
-* Tailwind CSS for UI elements outside canvas
+### Rendering Architecture
+```
+Next.js (SSR-safe)
+  └─ page.tsx (client component)
+       ├─ <Canvas> from @pixi/react (WebGL context)
+       │    ├─ Camera (zoom/pan controller)
+       │    ├─ Background layer (grid + clusters)
+       │    ├─ Connections layer (animated arrows)
+       │    ├─ Nodes layer (sticky notes)
+       │    └─ Minimap layer (overview)
+       ├─ Toolbar (HTML/Tailwind overlay)
+       ├─ SearchBar (HTML/Tailwind overlay)
+       ├─ NodeDetail (HTML/Tailwind side panel)
+       └─ Tooltip (HTML/Tailwind overlay)
+```
 
-### Backend
-
-* Serverless / API routes (Next.js)
-* Graph-based content API (future)
+### Key Design Decisions
+- **PixiJS over Konva**: WebGL performance, better particle effects, smoother animations
+- **@pixi/react over raw PixiJS**: Declarative React integration, easier state management
+- **HTML overlays for text**: HTML is better for rich text (markdown, links) than canvas text
+- **Dynamic import with ssr: false**: PixiJS requires browser APIs (WebGL)
 
 ### Data Model
+- Node-based graph structure in TypeScript
+- Positions, connections, metadata as static data
+- Filter state managed in React
+- Camera state (position, zoom) managed in PixiJS
 
-* Node-based graph structure
-* Relationships stored explicitly
-* Version-controlled content
-
-### AI Layer (Phase 4)
-
-* Multi-model support
-* Search & recommendations
-* Decision engine
+### Deployment
+- Netlify (static export via Next.js)
+- GitHub Actions CI/CD
 
 ---
 
 ## 11. Content System
 
 ### Content Types
-
-* Concepts
-* Tools
-* Patterns
-* Workflows
-* Case studies
+- Concepts, Tools, Patterns, Workflows, Case studies
 
 ### Content Properties
+- Summary, Deep explanation, When to use, When NOT to use, Trade-offs
 
-* Summary
-* Deep explanation
-* When to use
-* When NOT to use
-* Trade-offs
+### Current Content
+- 20 curated nodes across 4 categories
+- 4 cluster groups
+- Directed connections between related nodes
 
 ---
 
 ## 12. Product Roadmap
 
-### Phase 1 – MVP (Current)
-
-* Static curated canvas
-* Basic navigation (zoom, pan)
-* Core content nodes
-* Cluster organization
-* Click to expand nodes
+### Phase 1 — MVP (Current Focus)
+- [x] Project bootstrap (Next.js, CI/CD, deploy)
+- [ ] PixiJS canvas engine with zoom/pan
+- [ ] Sticky note nodes with category colors
+- [ ] Cluster backgrounds with labels
+- [ ] Animated bezier connections
+- [ ] Minimap with viewport indicator
+- [ ] Search bar with canvas highlighting
+- [ ] Node detail side panel
+- [ ] Hover tooltip
+- [ ] Category filter toolbar
+- [ ] Keyboard navigation
 
 ### Phase 2
-
-* Search
-* Guided paths
-* Better UX interactions
+- Guided paths (step-by-step node highlighting)
+- Decision engine UI (predefined scenarios)
+- 15+ additional content nodes
+- Node drag repositioning
+- Difficulty layer filtering
 
 ### Phase 3
-
-* Decision engine
-* Personalization
-* Saved views
+- AI-powered search (semantic)
+- Dynamic recommendations
+- Saved views / bookmarks
+- Mobile/touch support
 
 ### Phase 4
-
-* AI assistant
-* Dynamic recommendations
-* Team collaboration
+- Team collaboration
+- Export to docs/slides
+- Plugin ecosystem
+- API access
 
 ---
 
 ## 13. Success Metrics
 
-* Session duration
-* Nodes explored per session
-* Search usage
-* Guided path completion rate
-* Return users
+- Session duration
+- Nodes explored per session
+- Search usage
+- Return users
+- Page load performance (< 2s first paint)
 
 ---
 
 ## 14. Risks & Mitigations
 
-### Risks
-
-* Information overload
-* UX complexity
-* Content obsolescence
-
-### Mitigations
-
-* Progressive disclosure
-* Strong curation
-* Modular system
+| Risk | Mitigation |
+|------|-----------|
+| Information overload | Progressive disclosure, zoom-based detail |
+| PixiJS SSR issues | Dynamic import with ssr: false |
+| Performance with many nodes | PixiJS WebGL culling, object pooling |
+| Content obsolescence | Modular data structure, easy updates |
